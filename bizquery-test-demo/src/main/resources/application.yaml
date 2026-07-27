@@ -1,0 +1,33 @@
+spring:
+
+  application:
+    name: bizquery-demo
+  datasource:
+    url: jdbc:postgresql://ipaddress:5432/database?stringtype=unspecified&options=-c%20TimeZone=Asia/Shanghai
+    username: xxxxx
+    password: xxxxxxxx
+    driver-class-name: org.postgresql.Driver
+  hikari:
+    maximum-pool-size: 10
+    minimum-idle: 3
+    idle-timeout: 30000
+    connection-timeout: 30000
+    validation-timeout: 5000
+    max-lifetime: 1800000
+  druid:
+    max-active: 50
+    min-idle: 5
+    initial-size: 5
+    max-wait: 60000
+    test-on-borrow: true
+    test-while-idle: true
+    validation-query: SELECT 1
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+bizquery:
+  datasets:
+    - tableName
