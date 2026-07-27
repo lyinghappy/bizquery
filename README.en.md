@@ -412,7 +412,7 @@ BizQuery is currently in the MVP development stage and needs to be built from so
 
 --------------------------------------------------------------------
 ```text
-git clone https://github.com/xxx/bizquery.git
+git clone https://github.com/lyinghappy/bizquery.git
 
 cd bizquery
 

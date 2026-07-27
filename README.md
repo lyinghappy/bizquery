@@ -369,7 +369,7 @@ Spring Boot 自动配置模块。
 
 目前 BizQuery 尚处于 MVP 开发阶段，需要从源码构建。
 
-git clone https://github.com/xxx/bizquery.git
+git clone https://github.com/lyinghappy/bizquery.git
 
 cd bizquery
 
