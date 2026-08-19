@@ -11,15 +11,10 @@ import lombok.Data;
 @Data
 @Builder
 public class QueryCondition {
-
-
     /**
-     * 业务字段
-     * Example:
-     * town
+     * 业务名称
      */
-    private String field;
-
+   private String name;
 
 
     /**

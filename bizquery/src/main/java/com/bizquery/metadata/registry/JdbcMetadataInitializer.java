@@ -1,6 +1,5 @@
 package com.bizquery.metadata.registry;
 
-
 import com.bizquery.metadata.DatasetMetadata;
 import com.bizquery.metadata.MetadataGenerator;
 import com.bizquery.schema.SchemaDiscoverer;
@@ -9,7 +8,6 @@ import com.bizquery.schema.TableSchema;
 
 import java.util.List;
 import java.util.stream.Collectors;
-
 
 
 public class JdbcMetadataInitializer implements MetadataInitializer {
@@ -25,7 +23,6 @@ public class JdbcMetadataInitializer implements MetadataInitializer {
         this.metadataGenerator = metadataGenerator;
         this.tables = tables;
     }
-
 
 
     @Override

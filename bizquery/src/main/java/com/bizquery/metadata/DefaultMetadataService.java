@@ -23,9 +23,7 @@ public class DefaultMetadataService implements MetadataService {
 
     @Override
     public FieldMetadata getField(String dataset, String field) {
-
         DatasetMetadata metadata = getDataset(dataset);
-
         FieldMetadata fieldMetadata = metadata.getFields().get(field);
 
         if (fieldMetadata == null) {

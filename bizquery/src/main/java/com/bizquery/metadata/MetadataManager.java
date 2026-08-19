@@ -12,7 +12,6 @@ public class MetadataManager {
         this.registry = registry;
     }
 
-
     public DatasetMetadata getDataset(String name){
         return registry.getDataset(name);
     }

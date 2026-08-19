@@ -1,5 +1,6 @@
 package com.bizquery.model;
 
+import com.bizquery.enums.Aggregation;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -13,5 +14,5 @@ public class Metric {
 
     private String name;
 
-    private String aggregation;
+    private Aggregation aggregation;
 }

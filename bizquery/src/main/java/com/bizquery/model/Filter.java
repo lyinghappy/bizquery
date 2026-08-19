@@ -1,5 +1,6 @@
 package com.bizquery.model;
 
+import com.bizquery.enums.FilterOperator;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -11,7 +12,7 @@ public class Filter {
     private String field;
 
 
-    private String operator;
+    private FilterOperator operator;
 
 
     private Object value;

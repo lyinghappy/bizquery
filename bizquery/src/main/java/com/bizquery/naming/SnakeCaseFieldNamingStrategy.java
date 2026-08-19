@@ -23,4 +23,22 @@ public class SnakeCaseFieldNamingStrategy implements FieldNamingStrategy {
         return result.toString();
     }
 
+    @Override
+    public String fieldToColumn(String field) {
+        if (field == null || field.isEmpty()) {
+            return field;
+        }
+
+        return field.replaceAll("([a-z0-9])([A-Z])", "$1_$2")
+                .toLowerCase();
+    }
+
+    public static String camelToSnake(String name) {
+        if (name == null || name.isEmpty()) {
+            return name;
+        }
+
+        return name.replaceAll("([a-z0-9])([A-Z])", "$1_$2")
+                .toLowerCase();
+    }
 }

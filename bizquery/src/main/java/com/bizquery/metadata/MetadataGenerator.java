@@ -1,7 +1,9 @@
 package com.bizquery.metadata;
 
 import com.bizquery.naming.FieldNamingStrategy;
+import com.bizquery.naming.SnakeCaseFieldNamingStrategy;
 import com.bizquery.schema.ColumnSchema;
+import com.bizquery.schema.DatabaseObjectSchema;
 import com.bizquery.schema.TableSchema;
 
 import java.util.LinkedHashMap;
@@ -13,21 +15,12 @@ public class MetadataGenerator {
     private final FieldNamingStrategy namingStrategy;
 
 
-
-    public MetadataGenerator(
-            FieldNamingStrategy namingStrategy){
-
-        this.namingStrategy =
-                namingStrategy;
-
+    public MetadataGenerator(FieldNamingStrategy namingStrategy){
+        this.namingStrategy = namingStrategy;
     }
 
 
-
-    public DatasetMetadata generate(
-            TableSchema schema){
-
-
+    public DatasetMetadata generate(DatabaseObjectSchema schema){
         Map<String, FieldMetadata> fields =
                 schema.getColumns()
                         .stream()
@@ -39,18 +32,15 @@ public class MetadataGenerator {
                                 LinkedHashMap::new
                         ));
 
-
         return DatasetMetadata.builder()
-                .name(schema.getTableName())
-                .table(schema.getTableName())
+                .name(namingStrategy.columnToField(schema.getName()))
+                .table(schema.getName())
+                .description(schema.getComment())
                 .fields(fields)
                 .build();
     }
 
-
-
     private FieldMetadata convert(ColumnSchema column){
-
         return FieldMetadata.builder()
                 .name(namingStrategy.columnToField(column.getColumnName()))
                 .label(column.getComment())
