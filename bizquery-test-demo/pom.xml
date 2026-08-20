@@ -6,13 +6,13 @@
 
     <groupId>com.bizquery</groupId>
     <artifactId>bizquery-test-demo</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>0.0.1-SNAPSHOT</version>
 
     <dependencies>
         <dependency>
             <groupId>com.bizquery</groupId>
             <artifactId>bizquery-spring-boot-starter</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>0.0.1-SNAPSHOT</version>
         </dependency>
 
         <dependency>

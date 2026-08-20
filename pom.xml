@@ -12,6 +12,7 @@
     <modules>
         <module>bizquery</module>
         <module>bizquery-spring-boot-starter</module>
+        <module>bizquery-ai</module>
     </modules>
 
 
