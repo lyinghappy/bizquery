@@ -22,13 +22,18 @@ public class QueryJoin {
     private JoinType joinType;
 
     /**
-     * 当前数据集字段
+     * 关联条件（已解析后端 ON 条件）
      */
-    private String sourceField;
+    private String condition;
 
-    /**
-     * 目标数据集字段
-     */
-    private String targetField;
+//    /**
+//     * 当前数据集字段e
+//     */
+//    private String sourceField;
+//
+//    /**
+//     * 目标数据集字段
+//     */
+//    private String targetField;
 }
 

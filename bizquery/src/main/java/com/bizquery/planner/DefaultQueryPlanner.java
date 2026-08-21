@@ -3,6 +3,7 @@ package com.bizquery.planner;
 
 import com.bizquery.metadata.DatasetMetadata;
 import com.bizquery.metadata.ProjectionMetadata;
+import com.bizquery.metadata.RelationCondition;
 import com.bizquery.metadata.RelationMetadata;
 import com.bizquery.metadata.registry.MetadataRegistry;
 import com.bizquery.model.*;
@@ -10,6 +11,7 @@ import com.bizquery.model.*;
 
 import java.text.MessageFormat;
 import java.util.*;
+import java.util.stream.Collectors;
 
 
 public class DefaultQueryPlanner implements QueryPlanner {
@@ -19,6 +21,8 @@ public class DefaultQueryPlanner implements QueryPlanner {
     private String fieldFormatNoAS = "\"{0}\".\"{1}\"";
     private String tableFormat = "\"{0}\" \"{1}\"";
 
+    private String spatialOperatorFormat = "{0}({1},{2})";
+    private String nonSpatialOperatorFormat = "{0} {1} {2}";
 
     public DefaultQueryPlanner(MetadataRegistry metadataRegistry){
         this.metadataRegistry = metadataRegistry;
@@ -151,8 +155,8 @@ public class DefaultQueryPlanner implements QueryPlanner {
 
     private void resolveJoins(QueryContext context) {
         for (String datasetName : context.getRequiredDatasets()) {
-            QueryJoin join = resolveJoin(context.getRootDataset(), datasetName);
-            context.addJoin(join);
+            List<QueryJoin> joins = resolveJoin(context.getRootDataset(), datasetName);
+            joins.forEach(join -> context.addJoin(join));
         }
     }
 
@@ -176,21 +180,53 @@ public class DefaultQueryPlanner implements QueryPlanner {
         return null;
     }
 
-    private QueryJoin resolveJoin(DatasetMetadata rootDataset, String targetDatasetName) {
+    private List<QueryJoin> resolveJoin(DatasetMetadata rootDataset, String targetDatasetName) {
+        List<QueryJoin> joins = new ArrayList<>();
+
         for (RelationMetadata relation : rootDataset.getRelations().values()) {
             if (!relation.getTargetDataset().equals(targetDatasetName)) {
                 continue;
             }
             DatasetMetadata targetDataset = metadataRegistry.getDataset(targetDatasetName);
-            return QueryJoin.builder()
-                    .targetObject(MessageFormat.format(tableFormat,targetDataset.getTable(),targetDataset.getName()))
-                    .sourceField(MessageFormat.format(fieldFormatNoAS,rootDataset.getName(),relation.getSourceField()))
-                    .targetField(MessageFormat.format(fieldFormatNoAS,targetDataset.getName(),targetDataset.getColumn(relation.getTargetField())))
-                    .joinType(relation.getJoinType())
-                    .build();
+            QueryJoin join = buildJoin(rootDataset,targetDataset,relation);
+            joins.add(join);
         }
 
-        throw new IllegalArgumentException("No relation found from " + rootDataset.getName() + " to " + targetDatasetName);
+        return joins;
+    }
+
+    private QueryJoin buildJoin(DatasetMetadata source,DatasetMetadata target,RelationMetadata relation){
+        String conditionSQL;
+
+        if(relation.getExpression() != null && !relation.getExpression().isEmpty()) {
+            conditionSQL = relation.getExpression()
+                            .replace("{source}", source.getName())
+                            .replace("{target}", target.getName());
+        }else{
+            conditionSQL = relation.getConditions()
+                            .stream()
+                            .map(condition ->
+                                    buildRelationCondition(source, target, condition)
+                            )
+                            .collect(Collectors.joining(" AND "));
+        }
+
+        return QueryJoin.builder()
+                .targetObject(target.getTable())
+                .joinType(relation.getJoinType())
+                .condition(conditionSQL)
+                .build();
+    }
+
+    private String buildRelationCondition(DatasetMetadata source, DatasetMetadata target, RelationCondition condition){
+        String sourceColumn = MessageFormat.format(fieldFormatNoAS,source.getName(),source.getColumn(condition.getSourceField()));
+        String targetColumn = MessageFormat.format(fieldFormatNoAS,target.getName(),target.getColumn(condition.getTargetField()));
+
+        if(condition.getOperator().isSpatial()){
+            return MessageFormat.format(spatialOperatorFormat,condition.getOperator().getValue(),sourceColumn,targetColumn);
+        }else {
+            return MessageFormat.format(nonSpatialOperatorFormat,sourceColumn,condition.getOperator().getValue(),targetColumn);
+        }
     }
 
     private List<QuerySort> buildSorts(QueryContext context, QueryRequest request) {

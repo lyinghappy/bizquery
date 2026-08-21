@@ -52,9 +52,7 @@ public class DefaultSQLBuilder implements SQLBuilder {
                         .append(join.getTargetObject());
 
                 sql.append(" ON ")
-                        .append(join.getSourceField())
-                        .append(" = ")
-                        .append(join.getTargetField());
+                        .append(join.getCondition());
             }
         }
 

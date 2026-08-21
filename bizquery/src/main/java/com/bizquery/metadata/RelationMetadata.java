@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -16,18 +18,24 @@ public class RelationMetadata {
      */
     private String targetDataset;
 
-    /**
-     * 当前数据集中的关联字段
-     */
-    private String sourceField;
-
-    /**
-     * 目标数据集中的关联字段
-     */
-    private String targetField;
+//    /**
+//     * 当前数据集中的关联字段
+//     */
+//    private String sourceField;
+//
+//    /**
+//     * 目标数据集中的关联字段
+//     */
+//    private String targetField;
 
     /**
      * 关联类型
      */
     private JoinType joinType;
+
+
+    private List<RelationCondition> conditions;
+
+
+    private String expression;
 }
